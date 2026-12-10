@@ -1,0 +1,76 @@
+/* 深浅色主题：只覆盖颜色，不改布局。默认浅色，html[data-theme=dark] 时整页换深色 */
+.themeBtn{
+  position:fixed;top:14px;right:16px;z-index:120;
+  border:1px solid #dde3ee;background:#fff;color:#41506b;border-radius:999px;
+  padding:6px 12px;font-size:12.5px;line-height:1.2;cursor:pointer;font-family:inherit;
+  box-shadow:0 2px 8px rgba(28,45,80,.08)
+}
+.themeBtn:hover{border-color:#b9cdf8;color:#2b6cf6}
+.main{padding-right:104px}
+.top{padding-right:96px}
+
+html[data-theme="dark"] body{background:#12161f;color:#dbe2ee}
+html[data-theme="dark"] .side{background:#1a2030;border-right-color:#283247}
+html[data-theme="dark"] .nav button{color:#aab6cc}
+html[data-theme="dark"] .nav button:hover{background:#232c3f}
+html[data-theme="dark"] .nav button.on{background:#22304c;color:#8ab4ff}
+html[data-theme="dark"] .logo small,
+html[data-theme="dark"] .foot,
+html[data-theme="dark"] .sub,
+html[data-theme="dark"] .empty,
+html[data-theme="dark"] .kv span,
+html[data-theme="dark"] .stat u,
+html[data-theme="dark"] .secrow .n{color:#8b97ac}
+html[data-theme="dark"] .h1,
+html[data-theme="dark"] .card h3,
+html[data-theme="dark"] .brand{color:#e6ecf7}
+
+html[data-theme="dark"] .card{background:#1a2030;border:1px solid #283247;box-shadow:none}
+html[data-theme="dark"] .stat{background:#232c3f;border-color:#2f3a52}
+html[data-theme="dark"] .stat b{color:#8ab4ff}
+html[data-theme="dark"] .qitem{border-color:#2c374d}
+html[data-theme="dark"] .qitem .o{color:#aab6cc}
+html[data-theme="dark"] .qitem .a{color:#5fd39a}
+html[data-theme="dark"] .secrow:hover{background:#232c3f}
+html[data-theme="dark"] .secrow{color:#dbe2ee}
+
+html[data-theme="dark"] .btn.ghost{background:#232c3f;border-color:#33405a;color:#dbe2ee}
+html[data-theme="dark"] .btn.ghost:hover{border-color:#4b86ff;background:#28324a}
+html[data-theme="dark"] .themeBtn{background:#232c3f;border-color:#33405a;color:#dbe2ee;box-shadow:none}
+
+html[data-theme="dark"] input[type=text],
+html[data-theme="dark"] input[type=password],
+html[data-theme="dark"] input[type=number],
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select{
+  background:#121a28;border-color:#33405a;color:#dbe2ee
+}
+html[data-theme="dark"] textarea{background:#121a28}
+html[data-theme="dark"] .drop{background:#1a2030;border-color:#33405a}
+html[data-theme="dark"] .drop b{color:#c9d4e6}
+html[data-theme="dark"] .drop:hover,
+html[data-theme="dark"] .drop.over{background:#202a3d;border-color:#4b86ff}
+
+html[data-theme="dark"] .secs label{background:#232c3f;border-color:#33405a;color:#dbe2ee}
+html[data-theme="dark"] .secs label:hover{border-color:#4b86ff}
+html[data-theme="dark"] .opt{background:#1f2736;border-color:#33405a}
+html[data-theme="dark"] .opt:hover{background:#242e42;border-color:#4b86ff}
+html[data-theme="dark"] .opt.on{background:#22304c;border-color:#4b86ff}
+html[data-theme="dark"] .opt .k{background:#2b3549;color:#aab6cc}
+html[data-theme="dark"] .bar{background:#28324a}
+html[data-theme="dark"] .stem{color:#e6ecf7}
+html[data-theme="dark"] .qhead{color:#aab6cc}
+html[data-theme="dark"] .wrong{background:#2a2024;border-left-color:#f0655a}
+html[data-theme="dark"] .toast{background:#e6ecf7;color:#12161f}
+html[data-theme="dark"] .tag{background:#22304c;color:#8ab4ff}
+html[data-theme="dark"] .tag.g{background:#1d3a2c;color:#5fd39a}
+html[data-theme="dark"] .tag.o{background:#3a2f1d;color:#f0b35a}
+html[data-theme="dark"] .tag.r{background:#3a2323;color:#ff8a80}
+html[data-theme="dark"] #editMask > div{background:#1a2030!important;color:#dbe2ee;border:1px solid #283247}
+
+html[data-theme="dark"] .brand small,
+html[data-theme="dark"] .stat,
+html[data-theme="dark"] .qitem .t,
+html[data-theme="dark"] .kv b{color:#aab6cc}
+html[data-theme="dark"] label.blk{color:#c9d4e6}
+html[data-theme="dark"] .score{color:#8ab4ff}

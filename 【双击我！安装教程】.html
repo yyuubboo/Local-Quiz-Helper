@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local Quiz Helper v1.6.0 · 安装教程</title>
+<style>
+  :root{
+    --ink:#1b1f24; --sub:#5b6570; --line:#e3e7ec; --bg:#f6f8fa;
+    --blue:#2563eb; --blue-soft:#eaf1ff; --green:#0f9d58; --red:#d93025; --amber:#b45309;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font:16px/1.75 -apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:900px;margin:0 auto;padding:40px 22px 72px}
+  header{margin-bottom:34px}
+  .kicker{color:var(--blue);font-weight:700;letter-spacing:.08em;font-size:13px}
+  h1{font-size:38px;line-height:1.25;margin:8px 0 10px;letter-spacing:-.5px}
+  .lead{color:var(--sub);font-size:18px;margin:0}
+  .badge{display:inline-block;background:var(--blue-soft);color:var(--blue);font-weight:700;
+    font-size:13px;padding:4px 10px;border-radius:999px;margin-bottom:14px}
+  .alert{
+    background:#fff3f2;border:1px solid #f5c6c2;border-left:6px solid var(--red);
+    border-radius:12px;padding:18px 20px;margin:26px 0 34px;
+  }
+  .alert b{color:var(--red)}
+  .alert p{margin:6px 0 0;color:#6b2b26}
+
+  .step{
+    background:#fff;border:1px solid var(--line);border-radius:16px;
+    padding:24px 26px;margin:0 0 20px;box-shadow:0 1px 2px rgba(16,24,40,.04);
+  }
+  .step-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:12px}
+  .num{
+    flex:0 0 40px;height:40px;border-radius:12px;background:var(--blue);color:#fff;
+    font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:center;
+  }
+  .step h2{font-size:23px;margin:2px 0 0;line-height:1.4}
+  .step p{margin:10px 0 0;color:#2b333b}
+  .step p.muted{color:var(--sub);font-size:15px}
+  ul{margin:10px 0 0;padding-left:22px;color:#2b333b}
+  li{margin:6px 0}
+  b.hl{background:#fff2a8;padding:0 4px;border-radius:4px}
+
+  .codebox{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
+  code{
+    font-family:"Cascadia Mono",Consolas,"Courier New",monospace;
+    background:#0f172a;color:#e6edf7;border-radius:10px;padding:13px 16px;
+    font-size:19px;letter-spacing:.3px;display:inline-block;
+  }
+  button.copy{
+    border:0;background:var(--blue);color:#fff;font-weight:700;font-size:15px;
+    padding:12px 18px;border-radius:10px;cursor:pointer;font-family:inherit;
+  }
+  button.copy:active{transform:translateY(1px)}
+  button.copy.done{background:var(--green)}
+
+  .dragbox{
+    margin-top:16px;border:3px dashed var(--blue);border-radius:16px;background:#f7faff;
+    padding:26px 22px;text-align:center;
+  }
+  .dragbox .big{font-size:26px;font-weight:800;line-height:1.5;color:#12305e}
+  .dragbox .big em{font-style:normal;color:var(--red)}
+  .dragbox .small{color:var(--sub);font-size:15px;margin-top:8px}
+  svg{max-width:100%;height:auto;margin:16px auto 4px;display:block}
+
+  .roadmap{display:flex;gap:10px;align-items:center;color:var(--sub);font-size:15px;margin-top:12px}
+  .kbd{background:#eef1f5;border:1px solid #d6dbe2;border-bottom-width:2px;border-radius:6px;
+    padding:1px 7px;font-family:inherit;font-weight:700;font-size:14px}
+
+  table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}
+  th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--sub);font-weight:600;background:#fafbfc}
+  td.err{color:var(--red);font-weight:700;white-space:nowrap}
+  td.fix{color:#1f4d2a}
+
+  .ok{background:#f0fbf3;border:1px solid #bfe6c9;border-radius:14px;padding:18px 22px;margin:22px 0}
+  .ok b{color:var(--green)}
+  footer{margin-top:40px;color:var(--sub);font-size:14px;text-align:center}
+  @media (max-width:560px){
+    h1{font-size:29px}
+    .step{padding:20px 18px}
+    .step h2{font-size:20px}
+    .dragbox .big{font-size:21px}
+    code{font-size:16px;padding:11px 12px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="badge">v1.6.0 · 极致防呆安装版</div>
+    <div class="kicker">Local Quiz Helper</div>
+    <h1>三分钟装好，跟着做就行</h1>
+    <p class="lead">不用懂代码，不用懂电脑。一共四步，每步只做一件事。</p>
+  </header>
+
+  <div class="alert">
+    <b>先记住一句话：压缩包不能直接装。</b>
+    <p>必须先把压缩包「解压」成一个真正的文件夹，再去装。跳过解压这一步，一定会报「文件夹名无效」。</p>
+  </div>
+
+  <section class="step">
+    <div class="step-head">
+      <div class="num">1</div>
+      <h2>解压，得到一个叫 TK_Helper_v1.6 的文件夹</h2>
+    </div>
+    <p>在桌面上找到刚下载的压缩包（图标上带一条小拉链），<b>右键点它</b>，选「<b>全部解压</b>」→ 再点「<b>解压</b>」。</p>
+    <p>等进度条走完，桌面会多出一个黄色文件夹（名字跟压缩包差不多）。<b>双击进去</b>，里面还有一个叫 <b>TK_Helper_v1.6</b> 的文件夹，<b>再双击进去</b>：</p>
+    <div class="codebox"><code>TK_Helper_v1.6</code></div>
+    <p class="muted">一直进到能<b>直接看到</b> manifest.json、extractor.js、workbench.html 这些文件的那一层。只有这一层是对的，别选外面的大文件夹。</p>
+  </section>
+
+  <section class="step">
+    <div class="step-head">
+      <div class="num">2</div>
+      <h2>打开扩展管理页</h2>
+    </div>
+    <p>点下面的按钮复制地址（也可以自己抄），然后：</p>
+    <div class="codebox">
+      <code id="addr">edge://extensions/</code>
+      <button class="copy" data-copy="edge://extensions/">复制地址</button>
+    </div>
+    <ul>
+      <li>按 <span class="kbd">Ctrl</span> + <span class="kbd">L</span>，光标会跳到浏览器最上面的<b>地址栏</b>；</li>
+      <li>按 <span class="kbd">Ctrl</span> + <span class="kbd">V</span> 粘贴，按 <span class="kbd">回车</span>。</li>
+    </ul>
+    <p class="muted">注意：是粘贴到<b>地址栏</b>（就是输网址的那一条），不是中间的搜索框。</p>
+  </section>
+
+  <section class="step">
+    <div class="step-head">
+      <div class="num">3</div>
+      <h2>打开「开发者模式」</h2>
+    </div>
+    <p>页面打开后，找到左边的「<b>开发人员模式</b>」开关（也可能在页面右侧或底部），把它<b>点成蓝色</b>。</p>
+    <p class="muted">打开后页面上会多出「加载解压缩的扩展」等按钮，说明成功了。</p>
+  </section>
+
+  <section class="step">
+    <div class="step-head">
+      <div class="num">4</div>
+      <h2>把这个文件夹，直接拖进浏览器</h2>
+    </div>
+    <div class="dragbox">
+      <div class="big">按住 <em>TK_Helper_v1.6</em> 文件夹<br>拖到刚才那个页面里，<em>松手</em></div>
+      <div class="small">拖进去时页面中间会出现一条虚线框，松手就装上了</div>
+
+      <svg viewBox="0 0 520 150" role="img" aria-label="把文件夹拖进浏览器窗口">
+        <rect x="8" y="18" width="120" height="96" rx="12" fill="#ffd76e" stroke="#e0a800" stroke-width="2"/>
+        <rect x="22" y="34" width="50" height="14" rx="7" fill="#e0a800"/>
+        <text x="68" y="96" text-anchor="middle" font-size="13" fill="#6b4a00" font-family="sans-serif">TK_Helper</text>
+        <path d="M150 72 L250 72" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+        <path d="M240 60 L256 72 L240 84" fill="none" stroke="#2563eb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="272" y="8" width="240" height="134" rx="12" fill="#ffffff" stroke="#b9c3cf" stroke-width="2"/>
+        <rect x="272" y="8" width="240" height="26" rx="12" fill="#eef2f7"/>
+        <circle cx="288" cy="21" r="4" fill="#c9d3df"/><circle cx="302" cy="21" r="4" fill="#c9d3df"/>
+        <rect x="292" y="52" width="200" height="72" rx="10" fill="#f7faff" stroke="#2563eb" stroke-width="3" stroke-dasharray="8 6"/>
+        <text x="392" y="94" text-anchor="middle" font-size="14" fill="#2563eb" font-family="sans-serif">松手放在这里</text>
+      </svg>
+    </div>
+    <p class="muted">如果拖进去没反应（有的电脑会把这个操作当成「打开文件夹」），用下面的备选方式，效果一样。</p>
+    <p><b>备选方式：</b>点页面上的「<b>加载解压缩的扩展</b>」→ 窗口左边点「<b>桌面</b>」→ 先进外面那个解压出来的文件夹 → 再点中 <b>TK_Helper_v1.6</b> → 点「<b>选择文件夹</b>」。</p>
+    <p class="muted">判断有没有选对：选中的文件夹里必须能直接看到 manifest.json。看不到就是进错层了，再进或再退一层。</p>
+  </section>
+
+  <div class="ok">
+    <b>装好的样子：</b>扩展列表里出现一张卡片「Local Quiz Helper」，版本号 1.6.0，没有红色报错。看到它，就成了。
+  </div>
+
+  <section class="step">
+    <div class="step-head">
+      <div class="num">5</div>
+      <h2>去在线课程平台页面用起来</h2>
+    </div>
+    <ul>
+      <li>用 <b>Edge</b> 打开在线课程平台作业页，<b>刷新一下</b>（F5）；</li>
+      <li>点浏览器右上角的<b>扩展图标</b>（拼图形状），选「Local Quiz Helper」；</li>
+      <li>点弹窗里的「<b>显示题库按钮（当前页）</b>」，页面<b>右下角</b>就会出现「题库」按钮。</li>
+    </ul>
+    <p class="muted">按钮被别的窗口挡住、或者被拖到别处了，在按钮上<b>双击</b>就会回到右下角。</p>
+  </section>
+
+  <section class="step">
+    <div class="step-head">
+      <div class="num">?</div>
+      <h2>报错对照表（对号入座）</h2>
+    </div>
+    <table>
+      <thead><tr><th>你看到的提示</th><th>真正的原因</th><th>怎么改</th></tr></thead>
+      <tbody>
+        <tr><td class="err">文件夹名无效</td><td>选的是<b>压缩包</b>，或者是在压缩包里点进去的文件夹</td><td class="fix">退出压缩包，先「全部解压」，再选解压出来的黄色文件夹</td></tr>
+        <tr><td class="err">清单文件缺失或不可读取</td><td>选到了<b>外层</b>，manifest.json 在更里面一层</td><td class="fix">再往里进一层，直到看见 manifest.json</td></tr>
+        <tr><td class="err">不允许在此页面使用扩展</td><td>当前页面是 <b>edge://extensions</b> 本身</td><td class="fix">这是正常的，去在线课程平台页面再点扩展图标</td></tr>
+        <tr><td class="err">装了但页面没有「题库」按钮</td><td>页面是在装扩展之前打开的，没刷新</td><td class="fix">按 F5 刷新；再不行用第 5 步的「显示题库按钮」</td></tr>
+        <tr><td class="err">找不到桌面上的文件夹</td><td>文件存到了微信的下载目录或云端</td><td class="fix">在微信里点「在文件夹中显示」，先把它另存到桌面再解压</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer>Local Quiz Helper v1.6.0 极致防呆安装版 · 本页可离线打开，不需要联网</footer>
+</div>
+
+<script>
+  document.querySelectorAll('button.copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.getAttribute('data-copy');
+      var done = function () {
+        var old = btn.textContent;
+        btn.textContent = '已复制';
+        btn.classList.add('done');
+        setTimeout(function () { btn.textContent = old; btn.classList.remove('done'); }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { fallback(text, done); });
+      } else {
+        fallback(text, done);
+      }
+    });
+  });
+
+  function fallback(text, done) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) { alert('复制失败，请手动输入：' + text); }
+    document.body.removeChild(ta);
+  }
+</script>
+</body>
+</html>

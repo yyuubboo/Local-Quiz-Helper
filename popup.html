@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<style>
+  body{margin:0;width:320px;font:13px/1.6 -apple-system,"Microsoft YaHei",sans-serif;color:#222}
+  .hd{padding:12px 14px;border-bottom:1px solid #eef1f5;font-weight:600;font-size:14px}
+  .hd span{color:#2b6cf6;font-weight:700}
+  .list{max-height:260px;overflow:auto;padding:8px 14px}
+  .course{margin:6px 0}
+  .cname{font-weight:600;color:#333}
+  .sec{color:#777;font-size:12px;padding-left:10px;display:flex;justify-content:space-between}
+  .ops{display:flex;gap:8px;padding:10px 14px;border-top:1px solid #eef1f5;flex-wrap:wrap}
+  button{flex:1;min-width:88px;border:0;border-radius:7px;padding:9px 0;cursor:pointer;font-size:13px;background:#2b6cf6;color:#fff}
+  button.ghost{background:#f2f5fa;color:#3a4a63;border:1px solid #e0e6f0}
+  button:hover{opacity:.9}
+  .empty{padding:26px 14px;text-align:center;color:#999}
+  .tip{padding:0 14px 10px;color:#96a0b0;font-size:11.5px;line-height:1.5}
+</style>
+</head>
+<body>
+  <div class="hd">Local Quiz Helper <span id="ver" style="font-size:11px;color:#98a2b3;font-weight:400"></span> · 已收录 <span id="total">0</span> 题 · 有答案 <span id="answered">0</span></div>
+  <div class="list" id="list"></div>
+  <div class="tip" id="tip">在在线课程平台作业/章节页点右下角「题库」→「抓取本页」收录题目。找不到按钮就点下面「显示题库按钮」。</div>
+  <div class="ops">
+    <button class="ghost" id="inject">显示题库按钮（当前页）</button>
+    <button id="workbench">打开工作台</button>
+    <button class="ghost" id="open">开始练习</button>
+    <button class="ghost" id="export">导出题库</button>
+  </div>
+  <div style="text-align:right;padding:0 14px 10px"><img src="assets/sign-yi.png" alt="镱" style="height:18px;opacity:.7" /></div>
+<script src="popup.js"></script>
+</body>
+</html>

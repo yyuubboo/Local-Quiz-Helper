@@ -1,0 +1,27 @@
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+
+# 打包产物
+*.zip
+*.crx
+*.pem
+*.key
+
+# 依赖与测试脚手架
+node_modules/
+_tk_t3/
+_tk_*/
+tk-*.json
+
+# 运行产物 / 导出数据（可能含个人题库内容）
+导出/
+*.log
+*.bak
+*.tmp
+backup*.json
+bank*.json

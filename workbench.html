@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>Local Quiz Helper · 工作台</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#f3f5f9;font:14px/1.65 -apple-system,"Microsoft YaHei",sans-serif;color:#1d2433}
+  .app{display:flex;height:100vh}
+  /* 左侧导航 */
+  .side{width:196px;flex:0 0 196px;background:#fff;border-right:1px solid #e8ecf3;padding:18px 12px;display:flex;flex-direction:column}
+  .logo{display:flex;align-items:center;gap:9px;padding:0 6px 18px}
+  .logo i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#4b86ff,#2b6cf6);display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-weight:700;font-size:15px}
+  .logo b{font-size:14.5px;letter-spacing:.2px}
+  .logo small{display:block;color:#98a2b3;font-size:11px;font-weight:400}
+  .logo .sign{margin-left:auto;height:30px;opacity:.8}
+  .nav{display:flex;flex-direction:column;gap:4px}
+  .nav button{border:0;background:transparent;text-align:left;padding:10px 12px;border-radius:9px;font-size:13.5px;color:#4a5568;cursor:pointer;font-family:inherit}
+  .nav button:hover{background:#f3f6fc}
+  .nav button.on{background:#eaf1ff;color:#2b6cf6;font-weight:600}
+  .foot{margin-top:auto;font-size:11.5px;color:#a9b2c0;padding:0 8px}
+  /* 主区 */
+  .main{flex:1;overflow:auto;padding:24px 28px 60px}
+  .h1{font-size:20px;font-weight:700;margin-bottom:4px}
+  .sub{color:#8b95a7;font-size:12.5px;margin-bottom:18px}
+  .card{background:#fff;border-radius:14px;padding:18px 20px;box-shadow:0 2px 12px rgba(28,45,80,.06);margin-bottom:14px}
+  .card h3{font-size:14px;margin-bottom:12px;color:#33405a;display:flex;justify-content:space-between;align-items:center}
+  .btn{border:0;border-radius:9px;padding:10px 18px;font-size:13.5px;cursor:pointer;background:#2b6cf6;color:#fff;font-weight:600;font-family:inherit}
+  .btn:hover{background:#1d5bd8}
+  .btn.ghost{background:#fff;border:1px solid #dde3ee;color:#41506b;font-weight:500}
+  .btn.ghost:hover{border-color:#b9cdf8;background:#f7faff}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .btn.sm{padding:6px 12px;font-size:12.5px}
+  .row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+  .kv{display:grid;grid-template-columns:88px 1fr;gap:6px 12px;font-size:13px}
+  .kv span{color:#8b95a7}
+  .kv b{font-weight:500;word-break:break-all}
+  .stats{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+  .stat{background:#f7f9fd;border:1px solid #e9eef8;border-radius:10px;padding:10px 14px;min-width:96px}
+  .stat u{display:block;text-decoration:none;color:#8b95a7;font-size:11.5px}
+  .stat b{font-size:19px;color:#2b6cf6}
+  .qitem{border:1px solid #ebeef5;border-radius:10px;padding:12px 14px;margin-bottom:9px;font-size:13.5px}
+  .qitem .t{font-weight:600;margin-bottom:6px}
+  .qitem .o{color:#4a5568;padding-left:10px}
+  .qitem .a{color:#0a7a42;font-weight:600;margin-top:5px}
+  .tag{display:inline-block;border-radius:5px;padding:1px 7px;font-size:11px;margin-right:6px}
+  .tag.g{background:#e8f7ee;color:#12864a}
+  .tag.o{background:#fff4e5;color:#b45309}
+  .tag.b{background:#eef3ff;color:#2b6cf6}
+  .tag.r{background:#fdecea;color:#c0392b}
+  .tag.y{background:#fff8e1;color:#9a6b00;border:1px solid #f0d98c}
+  .empty{color:#98a2b3;text-align:center;padding:34px 0;font-size:13px}
+  .hide{display:none!important}
+  input[type=text]{border:1px solid #dde3ee;border-radius:8px;padding:8px 11px;font-size:13px;width:100%;font-family:inherit}
+  .list{max-height:340px;overflow:auto}
+  .secrow{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:8px;font-size:13px}
+  .secrow:hover{background:#f7f9fd}
+  .secrow .n{color:#8b95a7;font-size:12px}
+  .toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:#1d2433;color:#fff;padding:10px 18px;border-radius:9px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:99}
+  .toast.on{opacity:.95}
+  textarea{border:1px solid #dde3ee;border-radius:10px;padding:12px;font:12.5px/1.75 Consolas,"Microsoft YaHei",monospace;width:100%;height:280px;resize:vertical;color:#1d2433;background:#fbfcfe}
+  textarea:focus,input[type=text]:focus{outline:2px solid #cfe0ff;outline-offset:-1px;border-color:#9dbcf7}
+  .drop{border:1.5px dashed #c3d3ee;border-radius:12px;background:#fafcff;padding:26px 18px;text-align:center;cursor:pointer;transition:.15s;display:flex;flex-direction:column;align-items:center;gap:2px}
+  .drop:hover,.drop.over{border-color:#2b6cf6;background:#f2f7ff}
+  .drop b{font-size:13.5px;color:#33405a}
+  .hidefile{display:none}
+  .sub.warn{color:#c0392b}
+</style>
+<link rel="stylesheet" href="theme.css" />
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="logo"><i>题</i><div><b>Local Quiz Helper</b><small id="ver">工作台</small></div><img class="sign" src="assets/sign-yi.png" alt="镱" /></div>
+    <nav class="nav">
+      <button data-tab="scan" class="on">页面识别</button>
+      <button data-tab="preview">题目预览</button>
+      <button data-tab="bank">题库管理</button>
+      <button data-tab="import">导入</button>
+      <button data-tab="backup">备份</button>
+      <button data-tab="stats">数据看板</button>
+      <button data-tab="set">设置</button>
+    </nav>
+    <div class="foot">本地存储 · 不上传<br/><span id="cnt2"></span></div>
+  </aside>
+
+  <main class="main">
+    <!-- 页面识别 -->
+    <section id="tab-scan">
+      <div class="h1">页面识别</div>
+      <div class="sub">只读取当前标签页的网址、标题和少量可见文字，用来判断这是什么页面。不写库。</div>
+      <div class="card">
+        <h3>当前标签页</h3>
+        <div class="row" style="margin-bottom:14px">
+          <button class="btn" id="btnIdentify">识别当前页面</button>
+          <span class="sub" style="margin:0">本操作只读，不会保存任何东西</span>
+        </div>
+        <div id="identifyBox"><div class="empty">尚未识别</div></div>
+      </div>
+      <div class="card" id="failCard" style="display:none;border:1px solid #ffc9c9;background:#fff6f6">
+        <h3 style="color:#c0392b">⚠ 未能识别页面题目，可能在线课程平台更新了</h3>
+        <div class="sub" style="color:#8a3b3b" id="failWhy">请导出诊断 JSON 联系管理员。</div>
+        <div class="row" style="margin-top:12px">
+          <button class="btn" id="btnCopyDiag" style="background:#c0392b">一键复制诊断信息</button>
+          <span class="sub" style="margin:0" id="copyState"></span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>最近一次抓取诊断 <button class="btn ghost sm" id="btnDiagRefresh">刷新</button></h3>
+        <div class="sub" style="margin-bottom:10px">每抓到一次就记一条，用来判断是没找到容器还是解析失败。</div>
+        <div id="diagBox"><div class="empty">还没有诊断记录，去在线课程平台页面点一次「抓取本页」</div></div>
+      </div>
+    </section>
+
+    <!-- 题目预览 -->
+    <section id="tab-preview" class="hide">
+      <div class="h1">题目预览</div>
+      <div class="sub">先读出来给你看，确认没问题再存进题库。</div>
+      <div class="card">
+        <h3>题目提取</h3>
+        <div class="row" style="margin-bottom:16px">
+          <button class="btn" id="btnPreview">读取当前页面题目</button>
+          <button class="btn ghost" id="btnSave" disabled>保存到题库</button>
+          <button class="btn ghost" id="btnDrop" disabled>丢弃</button>
+        </div>
+        <div id="previewBox"><div class="empty">尚未读取</div></div>
+      </div>
+    </section>
+
+    <!-- 题库管理 -->
+    <section id="tab-bank" class="hide">
+      <div class="h1">题库管理</div>
+      <div class="sub" id="bankSub">本地题库</div>
+      <div class="card">
+        <input type="text" id="search" placeholder="搜索题干、选项、章节…" />
+        <div class="stats" id="bankStats"></div>
+      </div>
+      <div class="card">
+        <h3>题库体检 <button class="btn sm" id="btnCheckup">开始体检</button></h3>
+        <div class="sub">扫一遍全库：没有答案的、选项不够的、答案对不上选项的，列成清单挨个修。</div>
+        <div id="checkupBox"></div>
+      </div>
+      <div class="card">
+        <h3>课程与章节 <button class="btn ghost sm" id="btnOpenPractice">打开练习页</button></h3>
+        <div class="list" id="secList"><div class="empty">题库为空</div></div>
+      </div>
+      <div class="card">
+        <h3>题目列表 <button class="btn ghost sm" id="btnFavOnly">只看收藏</button></h3>
+        <div class="list" id="qList"><div class="empty">选择上方章节查看题目</div></div>
+      </div>
+    </section>
+
+    <!-- 导入 -->
+    <section id="tab-import" class="hide">
+      <div class="h1">导入题库</div>
+      <div class="sub">PDF / Word / 纯文本都行。先解析给你看，确认没问题再入库。</div>
+      <div class="card">
+        <h3>1 · 选文件</h3>
+        <div class="drop" id="impZone">
+          <b>点这里选文件，或把文件拖进来</b>
+          <span class="sub" style="margin:6px 0 0">.pdf　.docx　.txt　.md　.csv（老版 .doc 请先在 Word 里另存为 .docx）</span>
+          <span class="sub" style="margin:2px 0 0">扫描版/拍照版 PDF 没有文字层，请把文字粘到第 2 步的框里</span>
+        </div>
+        <input type="file" id="impFile" accept=".pdf,.docx,.doc,.txt,.md,.csv" class="hidefile" />
+        <div class="sub" id="impStatus" style="margin-top:10px"></div>
+      </div>
+      <div class="card">
+        <h3>2 · 文本（可以先手工排版）</h3>
+        <textarea id="impText" spellcheck="false" placeholder="每道题以行首数字开头，例如：
+1.【单选题】静滴去甲肾上腺素发生外漏，最佳处理方式是（ ）
+A.局部注射局部麻醉药
+B.肌内注射酚妥拉明
+C.局部注射酚妥拉明
+答案：C"></textarea>
+        <div class="row" style="margin-top:10px">
+          <button class="btn" id="impParse">按此文本解析</button>
+          <button class="btn ghost" id="impClear">清空</button>
+          <span class="sub" style="margin:0">换了文本就点一次解析，结果会重新生成</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>3 · 解析结果</h3>
+        <div class="row" style="margin-bottom:12px">
+          <input type="text" id="impCourse" placeholder="课程名，如 药理学" style="width:190px" />
+          <input type="text" id="impSection" placeholder="章节名，如 第11章 题库" style="width:210px" />
+          <button class="btn" id="impSave" disabled>保存到题库</button>
+        </div>
+        <div id="impResult"><div class="empty">还没有解析</div></div>
+      </div>
+    </section>
+
+    <!-- 备份 -->
+    <section id="tab-backup" class="hide">
+      <div class="h1">备份</div>
+      <div class="sub">题库只存在本浏览器里，换电脑或清缓存前记得导出。</div>
+      <div class="card" style="border:1px solid #ffc9c9;background:#fff6f6">
+        <h3 style="color:#c0392b">⚠ 强烈建议每周导出一次 JSON 备份，以免浏览器清理缓存导致题库丢失</h3>
+        <div class="sub" style="color:#8a3b3b">题目只存在这台浏览器的本地存储（chrome.storage.local）里。清缓存、换浏览器、卸载或重装扩展，都会连同题目一起消失，且无法恢复；学校页面改版后想重抓也来不及。点下面「导出 JSON（可恢复）」存一份到网盘或 E 盘，一周一次就够。</div>
+        <div class="sub" id="backupAge" style="margin-top:8px;font-weight:600">正在读取上次备份时间…</div>
+      </div>
+      <div class="card">
+        <h3>导出</h3>
+        <div class="row">
+          <button class="btn" id="btnExportJson">导出 JSON（可恢复）</button>
+          <button class="btn ghost" id="btnExportExcel">导出 Excel</button>
+          <button class="btn ghost" id="btnExportCsv">导出 CSV</button>
+          <button class="btn" id="btnExportCard">导出卡片文本 TXT</button>
+          <button class="btn ghost" id="btnExportWordImg">导出 Word（图片内嵌）</button>
+          <button class="btn" id="btnExportHtml">导出单文件 HTML（手机背题）</button>
+        </div>
+        <div class="sub" style="margin-top:10px">Excel 是老式 SpreadsheetML(.xls)，Office 打开会有一次格式提示，点「是」即可；嫌烦就用 CSV——双击直接分列，不乱码。</div>
+        <div class="sub" style="margin-top:6px">卡片文本按「题干 → A → B → C → D → 答案 → 解析」七列、TAB 分隔，直接导进 Anki / 手机背题 App。含图的题请用「Word（图片内嵌）」——图片会转成 base64 塞进文档，发给别人、换台电脑都不会变成裂图。</div>
+      </div>
+      <div class="card">
+        <h3>合并导入 JSON（只增不改）</h3>
+        <div class="sub" style="margin-bottom:12px">同学发来的备份文件直接选进来：<b>没有的题追加，已有的题跳过</b>，绝不会覆盖或改动你现有的题库和答案。适合几个人互相换题库。</div>
+        <input type="file" id="fileImport" accept=".json" />
+        <div id="impResult2" style="margin-top:10px"></div>
+      </div>
+      <div class="card">
+        <h3>危险操作</h3>
+        <div class="sub">清空会删掉本浏览器里的全部题目，无法撤销。先导出 JSON 备份，再动这里。</div>
+        <div class="row" style="margin-top:10px"><button class="btn ghost" id="btnClear">清空全部题库</button></div>
+        <div id="clearConfirm" class="hide" style="margin-top:12px;border-top:1px dashed #ffc9c9;padding-top:12px">
+          <div class="sub" style="color:#c0392b;font-weight:600">真的要清空？在下面输入「确认清空」四个字，按钮才会亮。</div>
+          <div class="row" style="margin-top:8px">
+            <input type="text" id="clearWord" placeholder="确认清空" autocomplete="off" style="width:180px" />
+            <button class="btn" id="btnClearGo" disabled>确认清空</button>
+            <button class="btn ghost" id="btnClearCancel">取消</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 数据看板 -->
+    <section id="tab-stats" class="hide">
+      <div class="h1">数据看板</div>
+      <div class="sub">只统计练习页点过「提交判分」的题（主观题不计分）。数据只存在本浏览器。</div>
+      <div class="card">
+        <h3>总览 <button class="btn ghost sm" id="btnResetStats">清空统计</button></h3>
+        <div class="stats" id="stOverview"></div>
+      </div>
+      <div class="card">
+        <h3>最近 7 天做题量</h3>
+        <div class="sub" style="margin-bottom:12px">柱高按这 7 天里的最大值等比缩放；柱上数字是当天题数，绿色部分是答对的。</div>
+        <div id="stBars"><div class="empty">还没有做题记录</div></div>
+      </div>
+      <div class="card">
+        <h3>各题型正确率</h3>
+        <div class="list" id="stTypes"><div class="empty">还没有做题记录</div></div>
+      </div>
+    </section>
+
+    <!-- 设置 -->
+    <section id="tab-set" class="hide">
+      <div class="h1">设置</div>
+      <div class="sub">AI 解析和图片 OCR 都用你自己的 Key，只存在本浏览器本地，不上传任何服务器、也不写进导出文件。</div>
+      <div class="card">
+        <h3>AI 答题接口（OpenAI 兼容）</h3>
+        <div class="row" style="margin-bottom:10px">
+          <input type="text" id="setBase" placeholder="Base URL，如 https://api.deepseek.com/v1" style="width:340px" />
+        </div>
+        <div class="row" style="margin-bottom:10px">
+          <input type="password" id="setKey" placeholder="API Key（sk-...）" style="width:340px" />
+          <input type="text" id="setModel" placeholder="模型，如 deepseek-chat" style="width:190px" />
+        </div>
+        <div class="row">
+          <button class="btn" id="btnSaveAi">保存</button>
+          <button class="btn ghost" id="btnTestAi">测试连接</button>
+          <button class="btn ghost" id="btnClearAi">清除 Key</button>
+        </div>
+        <div class="sub" id="aiSetState" style="margin-top:10px"></div>
+        <div class="sub" style="margin-top:8px">练习页的「AI 解析」会按这个地址请求：<code>POST {Base URL}/chat/completions</code>。DeepSeek 填 <code>https://api.deepseek.com/v1</code>，OpenAI 填 <code>https://api.openai.com/v1</code>；自建中转填它给的地址即可。</div>
+      </div>
+      <div class="card">
+        <h3>图片 OCR（百度通用文字识别，可选）</h3>
+        <div class="row" style="margin-bottom:10px">
+          <input type="text" id="setOcrKey" placeholder="百度 OCR API Key" style="width:260px" />
+          <input type="password" id="setOcrSecret" placeholder="Secret Key" style="width:260px" />
+        </div>
+        <div class="row">
+          <button class="btn" id="btnSaveOcr">保存</button>
+          <button class="btn ghost" id="btnClearOcr">清除</button>
+        </div>
+        <div class="sub" id="ocrSetState" style="margin-top:10px"></div>
+        <div class="sub" style="margin-top:8px">百度智能云「通用文字识别（标准版）」每月有免费额度，开通后在这里填 Key 即可。不填也能用：练习页点「提取图片文字」会退化成复制图片地址，你用微信/QQ 提取文字后粘回来。</div>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script src="theme.js"></script>
+<script src="workbench.js"></script>
+<script src="import.js"></script>
+</body>
+</html>
+
+

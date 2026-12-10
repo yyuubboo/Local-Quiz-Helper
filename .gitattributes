@@ -1,0 +1,10 @@
+* text=auto eol=lf
+
+# Windows 批处理必须是 CRLF，否则个别系统双击无效
+*.bat text eol=crlf
+
+*.png binary
+*.jpg binary
+*.ico binary
+*.bcmap binary
+*.mjs text
