@@ -2,7 +2,7 @@
 
 # Local Quiz Helper
 
-> **点上面的绿色按钮，或直接打开 [Releases](https://github.com/yyuubboo/Local-Quiz-Helper/releases/latest)，下载 `Local-Quiz-Helper-v1.6.1.zip`。**
+> **点上面的绿色按钮，或直接打开 [Releases](https://github.com/yyuubboo/Local-Quiz-Helper/releases/latest)，下载 `Local-Quiz-Helper-v1.7.0.zip`。**
 >
 > **不要点页面右上角绿色的 `Code → Download ZIP`。** 那是源码，解压出来会多套一层文件夹，装了 100% 报「清单文件缺失或不可读取」。
 
@@ -15,7 +15,7 @@
 ## 安装（三分钟）
 
 1. 从 Releases 下载 zip，**右键 → 全部解压**（不要双击压缩包直接进去）。
-2. 一路双击进去，直到**能直接看到 `manifest.json`** 的那一层（文件夹通常叫 `TK_Helper_v1.6`）。
+2. 一路双击进去，直到**能直接看到 `manifest.json`** 的那一层（文件夹通常叫 `TK_Helper_v1.7`）。
 3. 浏览器地址栏输入 `edge://extensions/`（Chrome 用 `chrome://extensions/`），打开「开发者模式」。
 4. 把上一步那个文件夹**整个拖进页面**松手；拖不动就点「加载解压缩的扩展」，选中它。
 5. 打开课程页面刷新，点扩展图标 →「显示题库按钮（当前页）」，页面右下角出现「题库」。
@@ -34,6 +34,15 @@
 - **数据看板**：做题量、正确率、最近 7 天趋势、题型正确率排行
 - **备份**：JSON 合并导入（只增不改）、清空前双重确认
 
+## 支持范围
+
+**任何网页都能用**：扩展会注入到所有 http/https 页面，但它自己判断这页像不像题目页（页面里有成组的单选/多选框 + 单选/多选/判断/填空这些字样），不像就不显示按钮、也不自动抓，免得每个网页右下角都挂个按钮。
+
+已知会直接放行的站点：超星学习通（`chaoxing.com` / `chaoxing.cn`）、所有 `*.edu.cn`、智慧树/知到、中国大学 MOOC、学堂在线、雨课堂、云班课、智慧职教。
+
+不是题目页但你想抓：点扩展图标 →「显示题库按钮（当前页）」，强制把这页当题目页处理。
+
+**权限说明（装的时候会看到）**：因为要覆盖任意网站，扩展会请求「读取和更改你在所有网站上的数据」。它只读当前页面的题目文字，数据全部留在 `chrome.storage.local`，不发送任何网络请求。介意这条警告的话，把 `manifest.json` 里 `content_scripts.matches`、`host_permissions` 的 `<all_urls>` 改成具体域名再装。
 ## 兼容性
 
 Chromium 内核桌面浏览器：Edge / Chrome / 360 极速 / QQ 浏览器 / 搜狗 / Opera / Brave。

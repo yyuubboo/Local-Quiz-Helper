@@ -15,10 +15,12 @@ document.getElementById('inject').onclick = async () => {
     [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   } catch (e) { /* 读不到就按失败处理 */ }
   if (!tab || !/^https?:/i.test(tab.url || '')) {
-    tip('请先切到在线课程平台网页，再点这个按钮。');
+    tip('请先切到要抓题的网页（http/https），再点这个按钮。');
     return;
   }
   try {
+    /* 平时只有像题目页才自动出按钮，手动点这里就强制把这页当题目页 */
+    await chrome.scripting.executeScript({ target: { tabId: tab.id }, func: () => { window.__tkForcePanel = true; } });
     await chrome.scripting.executeScript({ target: { tabId: tab.id, allFrames: true }, files: ['extractor.js'] });
     tip('已注入。页面右下角会出现「题库」按钮；被别的窗口挡住的话，按住按钮可以拖开。');
   } catch (e) {

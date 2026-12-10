@@ -337,11 +337,21 @@
     return !el.querySelector('li, div, p, span, dd, tr, label');
   }
 
+  /* 选项外面常包一层 <label><input type="radio">A. xxx</label>：
+     label 里有 input，按 isLeafish 会被判成“非叶子”直接漏掉，所以单看一眼直接子元素 */
+  const INLINE_NOISE = 'input, img, button, svg, use, br';
+
+  function isTextish(el) {
+    return Array.from(el.children).every(c => {
+      try { return c.matches(INLINE_NOISE); } catch (e) { return false; }
+    });
+  }
+
   /* 不认 class，只认形状：叶子节点文字以 “A. / B、 / (C)” 开头 */
   function optionNodesOf(el) {
     const out = [];
     queryAllSafe(el, 'li, div, p, span, dd, tr, label').forEach(n => {
-      if (!isLeafish(n)) return;
+      if (!isLeafish(n) && !isTextish(n)) return;
       const t = tidy(n.textContent);
       if (t.length < 2 || t.length > 300) return;
       if (OPTION_TEXT.test(t)) out.push(n);
@@ -375,7 +385,7 @@
     const optLeaves = [];
     for (const n of leaves) {
       if (optLeaves.length >= 400) break;
-      if (!isLeafish(n)) continue;
+      if (!isLeafish(n) && !isTextish(n)) continue;
       const t = tidy(n.textContent);
       if (t.length < 2 || t.length > 300) continue;
       if (OPTION_TEXT.test(t)) optLeaves.push(n);
@@ -400,8 +410,15 @@
     if (!cands.length) return [];
 
     cands.sort((a, b) => b.score - a.score);
-    const picked = dedupeNested(cands.map(c => c.el), true);
-    return picked.filter(el => tidy(stemFromBox(el, optionNodesOf(el))).length >= 4).slice(0, 200);
+    /* 先剔掉「只有选项、没有题干」的层——选项单独装在 <ul>/<ol> 里时最常见，
+       再取最外层，否则题干被留在外层，整道题解析不出来 */
+    /* 题干里出现两个以上「1. 2.」编号的，多半是把好几道题包在一起的外壳，别要 */
+    const qMarks = s => (s.match(/(?:^|\s)\d{1,3}[.、．)）]/g) || []).length;
+    const withStem = cands.filter(c => {
+      const stem = tidy(stemFromBox(c.el, optionNodesOf(c.el)));
+      return stem.length >= 4 && qMarks(stem) <= 1;
+    });
+    return dedupeNested(withStem.map(c => c.el), false).slice(0, 200);
   }
 
   function findContainers() {
@@ -1300,12 +1317,30 @@
     });
   }
 
+  /* 全站注入：先判断这页像不像题目页。不像就不建面板、也不自动扫，
+     免得每个网页右下角都挂个按钮，也免得把网页正文当题目收进题库 */
+  const PLATFORM_HOST = /(^|\.)(chaoxing\.com|chaoxing\.cn|edu\.cn|zhihuishu\.com|icourse163\.org|xuetangx\.com|yuketang\.cn|mosoteach\.cn|icve\.com\.cn|smartedu\.cn)$/i;
+
+  function looksLikeQuiz() {
+    try {
+      if (PLATFORM_HOST.test(location.hostname)) return true;
+      const n = document.querySelectorAll('input[type="radio"],input[type="checkbox"]').length;
+      if (n < 4) return false;
+      const t = ((document.body && document.body.innerText) || '').slice(0, 20000);
+      return /(单选题|多选题|判断题|填空题|简答题|第\s*\d+\s*题)/.test(t);
+    } catch (e) {
+      return false;
+    }
+  }
+
   const boot = async () => {
     try {
       const firstRun = !window.__tkBooted;
       window.__tkBooted = true;
-      if (IS_TOP) buildPanel();
-      if (!firstRun) return;      // 重复注入只补面板，不再扫一遍、也不重复挂自动抓取
+      const forced = window.__tkForcePanel === true;
+      const quiz = forced || looksLikeQuiz();
+      if (IS_TOP && quiz) buildPanel();
+      if (!firstRun || !quiz) return;   // 重复注入只补面板；非题目页什么都不做
       const s = await chrome.storage.local.get(AUTO_KEY);
       if (s[AUTO_KEY] === false) return;
       setTimeout(() => {
