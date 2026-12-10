@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Local Quiz Helper",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "description": "课程题库工作台：容错抓取（含未作答页只读收录）、题目预览、质量标记、题库管理、PDF/Word 导入、AI 解析、图片 OCR、随机练习、错题本、数据看板、题库体检、收藏组卷、题目编辑、Word/Excel/CSV/卡片TXT/手机背题 HTML 导出、深色模式。",
   "permissions": [
     "storage",
@@ -49,5 +49,5 @@
     "default_title": "Local Quiz Helper"
   },
   "options_page": "workbench.html",
-  "version_name": "1.6.0 极致防呆安装版"
+  "version_name": "1.6.1 极致防呆安装版"
 }

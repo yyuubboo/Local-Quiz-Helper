@@ -2,7 +2,7 @@
 
 # Local Quiz Helper
 
-> **点上面的绿色按钮，或直接打开 [Releases](https://github.com/yyuubboo/Local-Quiz-Helper/releases/latest)，下载 `Local-Quiz-Helper-v1.6.0.zip`。**
+> **点上面的绿色按钮，或直接打开 [Releases](https://github.com/yyuubboo/Local-Quiz-Helper/releases/latest)，下载 `Local-Quiz-Helper-v1.6.1.zip`。**
 >
 > **不要点页面右上角绿色的 `Code → Download ZIP`。** 那是源码，解压出来会多套一层文件夹，装了 100% 报「清单文件缺失或不可读取」。
 
